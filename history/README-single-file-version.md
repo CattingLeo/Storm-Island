@@ -1,0 +1,121 @@
+# Storm Island (battle royale in one HTML file)
+
+An original battle royale game with its own art, characters and names.
+
+## How to run
+- Open `game/storm-island.html` in Safari or Chrome (iPad, phone or desktop).
+- It loads three.js and one font from the internet (cdnjs.cloudflare.com and Google Fonts), so you need a connection the first time.
+- On iPad: Share > Add to Home Screen for a fuller screen.
+- Settings, controls, HUD layout, outfit choices and career stats are saved in the browser (localStorage).
+
+## Modes (pick in the lobby)
+- Solo: 100 players, everyone for themselves.
+- Duos: 100 players in 50 teams of 2 (you plus 1 bot teammate, Reboot Cards and Reboot Vans).
+- Trios: 99 players in 33 teams of 3 (you plus 2 bot teammates, Reboot Cards and Reboot Vans).
+- Squads: 100 players in 25 teams of 4 (you plus 3 bot teammates).
+- Reload: 40 players, solo, small map. When you die you drop back in from the sky, 2 times per match. Respawns switch off in the endgame (third storm circle, or fewer than 10 players left; in small lobbies, fewer than a quarter of the players).
+- Blitz: 50 players, solo, small map (about a tenth of the full island's area), storm closes about 2.3x faster. On the small map the storm edge moves at most about 6 units a second, slower than you walk (7) or sprint (11), so you can always outrun it if you head for the circle.
+- Player count: pick a mode, press Match settings, pick how many players (2-100). The numbers above are the defaults.
+- Build or Zero Build: a switch in the lobby. Zero Build hides the build buttons and bots stop building too.
+- Every mode has its own loot pool (see Loot pools below). Match settings shows which pool a match uses.
+
+## Touch controls
+- Left stick moves, right side of the screen looks. You can look almost straight down (about 89 degrees), like in Fortnite, to see and shoot right at your feet. Hold Fire and drag the same finger to look while shooting.
+- Buttons: Fire, Jump (also opens, closes and redeploys the glider), Reload, Crouch / Slide (standing still crouches, moving slides; its label shows what it will do), Sprint (toggle), Aim (toggle), Open / Drive / Reboot / Exit, Pick up and Next, Wall / Floor / Ramp and a material switch (Wood / Stone / Metal), Emote, pause (II).
+- Hotbar: tap a slot to switch. Tap the minimap for the full island map.
+
+## Keyboard and mouse (defaults, all rebindable in Controls)
+WASD move, Space jump, Shift sprint, Ctrl crouch (standing still) or slide (moving), left click fire, right click aim, R reload, E use, G pick up, H next item, Z/X/C build wall/floor/ramp, B material, M big map, T emote, 1 pickaxe, 2-6 the five item slots, arrow keys look, Esc or P pause. Mouse wheel switches slots.
+
+## What is in the game
+- Lobby with your character on a stage, party panel, level bar, mode card and Play button.
+- Match loading screen: a red comic-style action poster with focus lines, speed lines, halftone dots, a glowing scope reticle and your own outfit (flat cel shading and black ink outlines) in a jumping pose with a rocket launcher, plus the mode, player count, loot pool, a progress bar and a tip. It is drawn live by the game, not a picture file.
+- Your own loading picture: Settings > Loading picture > Choose picture, then pick any picture from your device. It shows full screen while a match loads, with the mode and progress bar on top. It is shrunk to at most 1600 pixels and kept only on that device (not in the game file and not in the account save). Use default switches back to the poster.
+- Modes: Solo (100), Duos (100, teams of 2, new), Trios (99), Squads (100), Reload (40) and Blitz (50). To change the player count, pick a mode, press Match settings on its card (or on the mode card at the bottom right), then pick how many players: quick buttons or the slider, from 2 up to 100, in steps of the team size. Each mode remembers its own count. With fewer than 20 players there are no off-screen eliminations, so the fights you see are the real ones.
+- Crosshairs change with what you hold: Assault Rifle and Storm Rifle 4 lines, Burst Rifle an X, Pistol a T, SMG 4 dots, Minigun a dashed circle, Pump Shotgun a circle with ticks (it matches the pellet spread), Tactical Shotgun a dashed circle with diagonal ticks, Revolver and Final Shot Revolver a bar with a small ring, Slug Shotgun the same, Hunting Rifle and Marksman Rifle a long thin cross, Scoped / Anti-Shield / Tactical AR 4 lines, Auto Shotgun the dashed shotgun circle, Rush and Precision SMG 4 dots, Bolt Sniper a small ring (and a cross in the scope), Rocket Launcher a ring with drop marks, Pickaxe a circle, grenades a drop arc, heals a dot. The crosshair is dynamic, like Fortnite: it is tight when you stand still, opens a little when you walk, more when you sprint or slide, and the most when you are in the air (jumping or falling), and it closes again smoothly when you stop. Crouching and aiming make it smaller and shooting blooms it. It shows the real spread: shots land inside the lines, so standing still or crouching is the most accurate, and shots while jumping spread about 10 times wider.
+- Lobby music: an original track generated live in the browser (no audio files), 112 BPM, with an intro, a groove part and a melody part. It plays in the lobby and on the end screen and fades out when a match starts. Turn it on or off with the Music button in the lobby or in Settings (Lobby music, Music volume).
+- 34 outfits (9 of them from the Battle Pass, see below). Older ones: Shadow Ninja, Desert Scout, Sakura, Arctic Ops, Shark Diver, Cactus Kid (free), Astronaut (Level 2), Pumpkin Head (Level 3), Robo Unit (Level 4), Neon Runner (Level 5), Toxic Hazard (Level 6), Lava Lord (Level 8), Galaxy Walker (Level 10), Royal Knight (Level 12), Storm King (win a match), Golden Legend (win 3 matches). Pirate Captain is now free (the Pirate Token is gone). Each level is 1000 XP. The lobby shows the next outfit you can unlock, and the end screen tells you when you level up or unlock one.
+- Bots wear the outfits too. Teammates have a blue marker over their heads instead of a blue shirt.
+- Bus with balloon, freefall, glider with unlimited redeploy. In the air you only move when you push the stick or press a move key: with nothing pressed you fall straight down (no automatic forward drift). Bots spread out over the whole map when they drop.
+- Map: the same island every match, so you can learn it. Five biomes:
+  - Green Meadows (middle): green grass, flowers and mixed trees, with Neon Heights in the centre.
+  - Frostlands (north-west): snow on the ground and roofs, snow-capped pines, log cabins, taller snowy hills, frozen lakes you can walk on and falling snow.
+  - Sunscorch Dunes (north-east): sand, cacti, red rocks, big two-step rock mesas (a chest waits on top of each one), adobe houses with terracotta roofs, teal oasis water and blowing dust.
+  - Ember Woods (south-west): orange, red and yellow trees, golden grass, pumpkins by the doors and falling leaves.
+  - Murkwater Marsh (south-east): flat dark ground, many ponds with lily pads and reeds, dark wood houses, thicker green fog and fireflies.
+  Each town's name fits its biome. The minimap and big map are coloured by biome and show the biome names, and the name of the biome shows under the minimap when you are not in a town.
+- Named places:
+  - Neon Heights (centre): a city with 8 buildings of 2 to 5 floors, stairs inside up to the roof, a chest on every floor and roof, neon signs, a plaza with a fountain, a street grid and parked cars.
+  - Rustworks: a factory with a big hall, a catwalk with stairs, a conveyor, chimneys, silos, shipping containers and an office.
+  - Stonewatch Keep: a castle on a hill with walls you can walk on (stairs up), 4 towers, a gate and a 3-floor keep in the middle.
+  - Beacon Point: a striped lighthouse on the coast with a house next to it.
+  - Gull Harbor: a long pier on the biggest lake, two boats and a boathouse.
+  - Pump & Go and Pit Stop: gas stations with a shop along the long roads.
+  - 22 towns with their own names (Owl Hill, Frostpine, Tumbleweed Ranch, Copper Gulch, Maple Hollow, Kettle Cove, Mossy Mill, Croakwater, Cedar Crossing and more), with houses, barns and towers.
+  - Paved roads with lane lines link every place, with cars parked along them. About 70 drivable cars, lakes and hills.
+- Place names: the big map shows every name (big places in yellow), the minimap shows roads and buildings, and the name of the place you are in shows under the minimap.
+- Blitz is played in the middle of the island (Neon Heights, Gull Harbor and the towns next to them).
+- Chests move: every chest spot has up to 3 other places nearby (another corner of the room, the other side of the roof), and each match picks one at random. Outdoor chests are put at new random spots every match. About 4 in 5 chests are somewhere else than in your last match. Chests are only placed inside the first storm circle, and small modes get extra chests (about 2 per player).
+- Floor loot spawns on free ground or on building floors (about a third indoors), never under water or inside rocks. Items from a chest always land on the chest's side of the wall.
+- Broken walls, furniture and trees are repaired when the next match starts.
+- Speed: loot further than 120 units, chests further than 230 and parked cars further than 420 (or past the fog) are not drawn. In the city this cut the draw calls per frame from about 1,600 to 560, and in the marsh from about 3,500 to 270.
+- Bullets hit instantly (hitscan), like Fortnite: the shot is checked along its whole path on the same frame, and a fast tracer line is drawn for looks. Only the Bolt Sniper, Hunting Rifle and Rocket Launcher still fly as real projectiles with travel time (and drop for the snipers). Shots go from your chest to where the crosshair points, out to about 420 units (snipers 260). Bots use instant bullets too, but they aim where you were a moment ago (a longer delay the further away you are), so running sideways or bouncing up and down (jumps, Bounce Pads) still makes them miss about as often as before. Shots work at point blank, crouched and looking straight down. Pump and Tactical pellets spread in an even oval around the crosshair. Shotgun damage numbers add up into one number per shot. Bullets that hit a build deal the gun's damage to it (at least 5), and walls and builds stop bullets.
+- Storm: 7 moving circles. Damage is dealt once per second and rises as it closes: 1, 2, 4, 6, 8, 10, 12 per second. The next circle shows as a dashed white ring on the map. The last two circles are at least 10 and 6 units wide. When the camera is in the storm the whole screen turns purple and the storm wall fades (a tiny last circle used to look like a purple wedge behind you).
+- No shield at spawn. Shield goes up to 100.
+- Inventory: the pickaxe plus 5 item slots. Keys: 1 pickaxe, 2-6 slots (Fortnite's PC default, change them in Controls). The mouse wheel goes through all 6.
+- Fall damage: up to about 3 walls (12 units) is free, then it rises fast. A fall can never eliminate you: a big fall leaves you on 1 health ("Big fall! 1 HP left"), and at 1 health falls do nothing more. It only takes health, not shield. Landing with the glider or skydiving is safe, and you can press Jump in the air to open the glider.
+- Heals (tap Use once, switching slots cancels): Bandage +15 health (now up to 100, like the December 2026 change), Medkit +100 health, Small Shield Potion +20 shield, Shield Potion +65 shield (both up to 100), Jug (Reload pool) 10 seconds: +10 health and +10 shield together every second, so it always ends on 100 health and 100 shield, and it stops early if both are already full (a ring next to the crosshair shows the seconds left, and you can see the character drink it; bots drink their Jugs over time too, and stop when they see an enemy), Fizz Juice +75 over time, Heal Splash +20 health or shield, Pepper Splash +20 health or shield and 30% faster for 6 seconds, Shield Barrel (place it: +5 shield every half second for you and your team within about 5 units, for 10 seconds). Grenades and other throwables use the same button.
+- Weapons: Pistol, Assault Rifle, Burst Rifle, SMG, Minigun, Pump Shotgun, Tactical Shotgun, Revolver, Hunting Rifle, Bolt Sniper, Rocket Launcher, Heavy Assault Rifle, Drum Gun, Double Barrel Shotgun, and the Exotic Storm Rifle. Shockwave Grenade (Zero Build pocket item): launches you into the air and knocks back anyone nearby, with no damage and no fall damage on that landing.
+- New-season weapons (generic names, modelled on the December 2026 loot pool):
+  - Scoped Assault Rifle: 27 rounds, 4 shots a second, zooms in further when you aim, 1.85x headshots.
+  - Anti-Shield Rifle: very fast, low damage, 60% extra damage to shields.
+  - Auto Shotgun: full auto, 12 shells, the magazine grows by 2 with every elimination (up to +12). Exotic version: every hit puts a shell back in the magazine.
+  - Slug Shotgun: one heavy slug that breaks into 4 ricochet fragments when it hits. Exotic version: the fragments explode.
+  - Rush SMG: fires about 60% faster for 1.6 seconds after you sprint.
+  - Precision SMG: accurate and quiet, so bots do not hear your shots.
+  - Final Shot Revolver: 5 rounds, the 5th one does 2.5x damage (gold tracer).
+  - Marksman Rifle: semi-auto, heavy ammo, long zoom.
+  - Tactical Assault Rifle (Reload): fast and accurate.
+- New items: Sticky Grenade (sticks to the first enemy or surface, explodes after 1.8 s), Bounce Pad (throw it, step on it to fly up about 11 units, no fall damage on that landing, lasts 30 s), Wall Climbers (25 s: run into a wall to climb it), Shield Bubble (a dome that stops all bullets for 12 s; Blitz pocket item).
+- Crouch: press Slide while standing still. You move slower (crouch-walk), your hitbox gets shorter, your camera drops and your spread is 30% smaller. Press it again, jump, sprint or start falling and you stand up. While moving, the same button still slides.
+- Loot is rolled like Fortnite: first the rarity, then a weapon that exists at that rarity (Rocket Launcher and Minigun start at Rare), so the real odds match the tables below (checked by opening 40,000 chests per mode).
+- Chests in Solo, Duos, Trios and Squads use the odds from your screenshot. Standard chest weapon: uncommon 71.5%, rare 26.5%, epic 1.4%, legendary 0.6%. Rare chests (blue glow, about 14% of chests): uncommon 18.1%, rare 65.6%, epic 11.4%, legendary 4.9%. Exotic: 0.369% (standard) and 0.685% (rare).
+- Loot pools, updated to the newest season (December 2026, researched, see the CHANGELOG). Match settings lists every weapon, item and Exotic in the pool.
+  - Battle Royale (Solo, Duos, Trios, Squads with Build): Scoped Assault Rifle, Anti-Shield Rifle, Assault Rifle, Auto Shotgun, Slug Shotgun, Pump Shotgun, Rush SMG, Precision SMG, Final Shot Revolver, Pistol, Marksman Rifle. Exotics: Auto Shotgun and Slug Shotgun. Heals: Bandages, Small Shield Potions, Shield Potions, Medkits, Fizz Juice, Heal Splash, Pepper Splash, Shield Barrel. Items: Sticky Grenades, Bounce Pads, Shockwave Grenades, Wall Climbers. No Jug, Rocket Launcher, Minigun or sniper.
+  - Zero Build (any mode with the Zero Build switch): the same weapons; you start with a Common Pistol, one Small Shield Potion and two Shockwave Grenades. More shields and more mobility (Shockwave Grenades, Bounce Pads, Wall Climbers), no building materials, and falling never kills you (it can bring you down to 1 health).
+  - Reload: every chest spawns, about 18% are rare chests. Classic weapons: Assault Rifle, Heavy and Tactical Assault Rifle, Burst Rifle, Pump, Tactical and Double Barrel Shotgun, Drum Gun, SMG, Revolver, Bolt Sniper, and the Exotic Storm Rifle (the Pistol, Hunting Rifle and Rocket Launcher were vaulted). Bounce Pads added. Higher rarity, more floor loot.
+  - Blitz: you drop in with a Rare new-season weapon and a Shield Bubble. Every chest spawns, a quarter are rare chests, most weapons are rare, epic or legendary. The new guns, Wall Climbers, Sticky Grenades and Shield Bubbles; Bandages and Medkits; Exotics: Auto Shotgun, Slug Shotgun, Storm Rifle.
+- Floor ammo matches the guns in the pool (no rockets in a pool without a launcher).
+- Pickup fix: heals stack (bandages 15, small shields 6, shield potions 3, medkits 3) and if your bar is full you swap with the selected slot.
+- Materials: Wood, Stone and Metal counted separately (max 999). Building costs 5. Pickaxe breaks house walls, furniture, rocks, trees, containers and cars and gives the matching material.
+- Cars: 700 health, shown while driving. Bullets hit the car, not you. At 0 it explodes and hurts everyone nearby. Cars collide with other cars, walls, trees and builds, and slide along walls instead of sticking. Running someone over deals at most 30. Bots drive cars to reach the storm or far loot.
+- No one-shots: damage to you is capped at 70 within any 0.3 seconds.
+- Slide keeps your speed (no boost) and only speeds up downhill.
+- Stuck fix: you are moved out automatically if you end up inside something, and the pause menu has an Unstuck button.
+- Bots: harder aim, faster reactions, longer bursts, heal and shield up, build walls when hurt (not in Zero Build). Only some bots hunt other bots, so matches last longer.
+- Look: characters, cars, chests, weapons and items have rounded edges and smooth shading; rocks are lumpy and round; pine trees, oaks, bushes and cacti are smooth shaded instead of faceted. Houses and builds stay square on purpose.
+- Sound: the game sounds and lobby music are made live in the browser (no sound files). Sound starts at your first tap or key press (browsers only allow sound after a tap; on iPad and iPhone the finger lift counts). It also plays when the iPad or iPhone is in silent mode. Gunshots have a noise crack and a low thump, explosions a rumble, and a limiter keeps many shots at once from distorting. If you hear nothing: check Settings > Sound is on, the device volume, and tap the screen once.
+- Graphics: a painted sky with a soft sun glow that blends into the fog colour of each biome, water that reflects the sky at low angles with gentle waves, a light shallow edge and a foam ring, grass and trees that sway in the wind, an animated storm wall with moving streaks, rounder clouds, and on High and Ultra a glow on bright colourful things (tracers, sun, neon), richer colours, a little extra contrast, smoother edges and a soft dark frame at the screen corners. The glow and colour effects can be turned off in Settings (Glow and colour effects) if your device gets slow.
+- Settings: Graphics Low / Medium / High / Ultra (Ultra is the default), shadows, glow and colour effects (High and Ultra), auto sprint, damage numbers, bot difficulty, sound, lobby music and music volume.
+- Battle Pass (lobby tab "Battle Pass", free): Season 1: Storm Surge, 50 tiers, 1000 XP per tier, tier 1 is unlocked at once. Every tier gives one reward: 9 outfits (Volt Rider, Coral Queen, Sky Pilot, Frost Warden, Midnight Fox, Circuit Breaker, Bloom Warden, Night Mage and Stormbreaker at tier 50), 6 headgear (Headphones, Party Hat, Bunny Ears, Sweatband, Wizard Hat, Flame Crown), 5 back bling (Shield Disc, Mini Jug, Guitar, Sword, Storm Cell), 6 emotes, 4 pickaxes, 6 weapon wraps, 5 glider colours, 2 glider styles (Saucer, Kite), 5 bullet trails and 2 outfit colours. Tap a tier to see it on your character in the lobby (Preview, or Play for emotes) and Equip it once it is unlocked. The lobby level box shows your tier and the next reward.
+  - XP comes from matches (placement, eliminations, a win bonus and time played, plus 25 per chest opened and 40 per storm circle survived) and from quests.
+  - Daily quests: 3 new ones every day (500 XP each), like "Eliminate 3 opponents", "Open 5 chests" or "Use 4 healing items". Season quests: 8 bigger goals (1,500 to 3,000 XP), like win a match, 25 eliminations, 40 chests, 5,000 damage, top 10 five times, 30 storm circles, drink 2 Jugs.
+  - The end screen shows your new tier, quests done and rewards unlocked.
+- Items in hand: your character holds the selected item: the pickaxe (with its style), the gun (with its wrap) or the heal. The pickaxe swings when you hit. With nothing in hand the arm hangs down.
+- Emotes: press T or the Emote button. Hello There is free, the other 6 come from the Battle Pass. Moving, shooting, jumping or switching slots stops the emote.
+- Pickaxes and weapon wraps: pick them in the Locker (Pickaxe, Weapon wrap rows). Wraps colour every gun you hold.
+- Saving: settings, outfits, controls, HUD layout, stats, level and wins are saved in the browser and, when the game runs as the published artifact and you are signed in, to your account, so they survive game updates.
+
+## Folder guide
+- `game/` the finished single-file game.
+- `artifact-link.txt` link to the published artifact.
+- `CHANGELOG.md` what was built, in order.
+- `PENDING.md` requests that were made but not built yet.
+- `dev/patches/` the Python patch scripts used for the later updates.
+- `dev/tests/` the headless Node tests (they stub the renderer and run the game logic; they need `npm install three@0.128.0`).
+- `dev/versions/` earlier snapshots of the game file.
+
+## Known limits
+- Never tested on a physical screen by the assistant, only logic was tested headlessly. Visuals and performance on your device are untested.
+- Visuals were checked in a headless browser with software rendering, not on an iPad. If Ultra is slow on your device, pick High or Medium in Settings.
+- The game does not use Fortnite's name, bus design or logos, since it is a separate game.

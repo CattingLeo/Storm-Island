@@ -1,0 +1,20 @@
+{
+  "name": "storm-island",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Storm Island: a 3D battle royale for the browser (touch, keyboard and mouse), made with three.js.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "build:single": "vite build && node tools/build-single.mjs",
+    "test": "node tests/run.mjs tests/smoke.js"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}

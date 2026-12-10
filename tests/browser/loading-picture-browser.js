@@ -1,0 +1,24 @@
+const {chromium}=require('playwright');const fs=require('fs');
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const ctx=await b.newContext({viewport:{width:1180,height:820},deviceScaleFactor:1});const pg=await ctx.newPage();
+const errs=[];pg.on('pageerror',e=>errs.push('PAGEERR '+e.message));pg.on('console',m=>{if(m.type()=='error')errs.push(m.text())});
+await ctx.route('**/three.min.js',r=>r.fulfill({body:fs.readFileSync(__dirname+'/node_modules/three/build/three.min.js'),contentType:'text/javascript'}));
+await ctx.route('**fonts.googleapis.com**',r=>r.abort());
+const D='/tmp/claude-0/s/028643980534/scratchpad/shots/',URL='file:///home/user/storm-island-project/game/storm-island.html';
+const ready=async()=>{await pg.waitForFunction(()=>document.getElementById('load').style.display=='none',null,{timeout:120000});await pg.waitForTimeout(300)};
+await pg.goto(URL);await ready();
+await pg.click('#tabs button[data-t="set"]');await pg.waitForTimeout(200);
+console.log('row:',await pg.evaluate(()=>[...document.querySelectorAll('#mp .rw')].map(r=>r.textContent).find(t=>t.includes('Loading picture'))));
+await pg.setInputFiles('#lpf','/home/user/storm-island-project/dev/new-outfits.png');
+await pg.waitForFunction(()=>!!LPIC,null,{timeout:20000});await pg.waitForTimeout(200);
+console.log('after pick: LPIC kb',await pg.evaluate(()=>(LPIC.length/1024|0)+' stored '+((localStorage.ssLpic||'').length/1024|0)+' thumb '+!!document.querySelector('#mp .lpth')+' buttons '+[...document.querySelectorAll('#mp [data-lp]')].map(x=>x.textContent).join('/')));
+await pg.screenshot({path:D+'P0-settings-picture.png'});
+await pg.reload();await ready();
+console.log('after reload LPIC kept',await pg.evaluate(()=>!!LPIC));
+await pg.evaluate(()=>{SET.mode='blitz';lobbyUI()});await pg.click('#go');await pg.waitForTimeout(500);
+console.log('loading uses picture',await pg.evaluate(()=>document.getElementById('mload').classList.contains('pic')+' img shown '+(getComputedStyle(document.getElementById('mlpic')).display)+' hero canvas '+getComputedStyle(document.getElementById('mlcv')).display+' HR '+(HR===null)));
+await pg.screenshot({path:D+'P1-loading-picture.png'});
+await pg.waitForFunction(()=>document.getElementById('mload').style.display=='none',null,{timeout:120000});
+console.log('after load: run',await pg.evaluate(()=>run+' paused '+paused+' MD '+MD.n+' sz '+MD.sz));
+// back to default
+await pg.evaluate(()=>{lpSet(null)});console.log('use default -> LPIC',await pg.evaluate(()=>LPIC+' stored '+(localStorage.ssLpic===undefined)));
+console.log(errs.join('\n')||'no page errors');await b.close()})();
