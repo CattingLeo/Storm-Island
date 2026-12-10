@@ -1,0 +1,20 @@
+const {chromium}=require('playwright');const fs=require('fs');
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const pg=await b.newPage({viewport:{width:1180,height:820},deviceScaleFactor:1});
+const errs=[];pg.on('pageerror',e=>errs.push('PAGEERR '+e.message));
+await pg.route('**/three.min.js',r=>r.fulfill({body:fs.readFileSync('/tmp/claude-0/s/028643980534/scratchpad/p/node_modules/three/build/three.min.js'),contentType:'text/javascript'}));
+await pg.route('**fonts.googleapis.com**',r=>r.abort());
+await pg.goto('file:///home/user/storm-island-project/game/storm-island.html');
+const D='/tmp/claude-0/s/028643980534/scratchpad/shots/';
+await pg.waitForFunction(()=>document.getElementById('load').style.display=='none',null,{timeout:120000});await pg.waitForTimeout(500);
+await pg.click('.card[data-m="duos"]');await pg.waitForTimeout(700);await pg.screenshot({path:D+'m1-duos-selected.png'});
+await pg.click('.card.on .msb');await pg.waitForTimeout(400);await pg.screenshot({path:D+'m2-match-settings.png'});
+await pg.click('[data-pc="50"]');await pg.waitForTimeout(400);await pg.screenshot({path:D+'m3-50-players.png'});
+await pg.click('[data-ms="0"]');await pg.waitForTimeout(300);
+console.log(await pg.evaluate(()=>document.getElementById('mpl').textContent+' | '+document.getElementById('mdesc').textContent));
+await pg.click('#go');await pg.waitForFunction(()=>run&&P.bus,null,{timeout:120000});
+console.log('match',await pg.evaluate(()=>MD.n+' bots '+bots.length+' teams '+new Set(bots.map(b=>b.tm)).size));
+await pg.evaluate(()=>{SET.gq=0;applySet();const h=HS.find(q=>!q[2]);P.bus=0;P.drop=0;P.gl=0;P.g.remove(GL);P.x=h[0]+3;P.z=h[1]+30;P.y=th(P.x,P.z);P.vy=0;P.on=1;P.g.visible=true;P.yaw=0;P.pitch=.1});
+await pg.waitForTimeout(1500);
+const ws=['ar','burst','pistol','smg','mini','sg','tac','rev','hr','sn','rpg','pick','gren'];
+for(const w of ws){await pg.evaluate(w=>{iv[1]=w=='pick'?null:w=='gren'?{c:'gren',n:2}:{w,r:2,mag:5};sel=w=='pick'?0:1;P.bloom=0;hs2=''},w);await pg.waitForTimeout(900);await pg.screenshot({path:D+'x-'+w+'.png',clip:{x:590-70,y:410-70,width:140,height:140}})}
+console.log(errs.join('\n'));await b.close()})();

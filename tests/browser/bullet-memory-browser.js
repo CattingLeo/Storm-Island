@@ -1,0 +1,16 @@
+const {chromium}=require('playwright');const fs=require('fs');
+const FILE=process.argv[2];
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const ctx=await b.newContext({viewport:{width:900,height:600},deviceScaleFactor:1});const pg=await ctx.newPage();
+const errs=[];pg.on('pageerror',e=>errs.push('PAGEERR '+e.message));
+await ctx.route('**/three.min.js',r=>r.fulfill({body:fs.readFileSync(__dirname+'/node_modules/three/build/three.min.js'),contentType:'text/javascript'}));
+await ctx.route('**fonts.googleapis.com**',r=>r.abort());
+await pg.goto('file://'+FILE);await pg.waitForFunction(()=>document.getElementById('load').style.display=='none',null,{timeout:120000});
+await pg.evaluate(()=>{SET.gq=0;SET.mode='solo';MD=mdFor('solo');init();paused=false;run=1;P.bus=0;P.drop=0;P.gl=0;P.on=1;P.y=th(P.x,P.z);iv[1]={w:'sg',r:2,mag:999};sel=1;P.hp=1e6});
+await pg.waitForTimeout(1500);
+await pg.evaluate(()=>{window._sp=setInterval(()=>{P.yaw+=.3;P.hp=1e6},100)});await pg.waitForTimeout(20000);
+const g0=await pg.evaluate(()=>R.info.memory.geometries);
+await pg.evaluate(()=>{window._sh=setInterval(()=>{const it=iv[1];it.mag=999;P.fire=0;P.rel=0;shoot(it)},50)});
+await pg.waitForTimeout(20000);await pg.evaluate(()=>{clearInterval(window._sh)});await pg.waitForTimeout(1500);
+const r=await pg.evaluate(()=>({g:R.info.memory.geometries,shots:SHn}));
+console.log(FILE.split('/').pop(),'geometries before',g0,'after 20s of rapid shooting',r.g,'pellets fired',r.shots);
+console.log(errs.join('\n'));await b.close()})();
