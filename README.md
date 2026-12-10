@@ -67,7 +67,7 @@ three.js is a normal npm dependency (`three` in `package.json`). To move to a ne
 - Every mode has its own loot pool (see Loot pools below). Match settings shows which pool a match uses.
 
 ## Touch controls
-- Left stick moves, right side of the screen looks. You can look almost straight down (about 89 degrees), like in Fortnite, to see and shoot right at your feet. Hold Fire and drag the same finger to look while shooting.
+- Left stick moves, right side of the screen looks. You can look almost straight down (about 89 degrees) and almost straight up (about 86 degrees), to see and shoot right at your feet or at someone above you. Hold Fire and drag the same finger to look while shooting.
 - Buttons: Fire, Jump (also opens, closes and redeploys the glider), Reload, Crouch / Slide (standing still crouches, moving slides; its label shows what it will do), Sprint (toggle), Aim (toggle), Open / Drive / Reboot / Exit, Pick up and Next, Wall / Floor / Ramp and a material switch (Wood / Stone / Metal), Emote, pause (II).
 - Hotbar: tap a slot to switch. Tap the minimap for the full island map.
 
