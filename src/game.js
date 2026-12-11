@@ -1002,7 +1002,7 @@ $('mp').addEventListener('click',e=>{const t=e.target.closest('[data-bpt],[data-
 if(t.dataset.bpt){BPSEL=+t.dataset.bpt;bpPrev(BPR[BPSEL-1]);passUI();return}const r=BPR[BPSEL-1];
 if(t.dataset.bpe&&own(r[0],r[1])){SET[r[0]]=r[1];if(r[0]=='skin')SET.oc=-1;save();bpPrev(r);passUI();return}if(t.dataset.bpv)bpPrev(r)});
 
-let DB=null,DBOK=0,dbBusy=0,dbDirty=0,GRS=null;
+let hudOS=-1,DB=null,DBOK=0,dbBusy=0,dbDirty=0,GRS=null;
 function saveLocal(){try{localStorage.ssSet=JSON.stringify(SET)}catch(e){}}
 function save(){SET.ts=Date.now();saveLocal();clearTimeout(save.t);save.t=setTimeout(cloudSave,1200)}
 function cloudSave(){if(!DB)return;if(dbBusy){dbDirty=1;return}dbBusy=1;dbDirty=0;Promise.resolve().then(()=>DB.get()).then(sn=>{let o=null;try{o=sn&&sn.exists?JSON.parse(sn.data().set):null}catch(e){}if(o)mergeProg(SET,o);SET.syn=1;saveLocal();return DB.set({set:JSON.stringify(SET),v:1})}).catch(()=>{}).then(()=>{dbBusy=0;if(dbDirty)setTimeout(cloudSave,1500)})}
@@ -1319,7 +1319,7 @@ if(inSt(b)){b.stT=(b.stT||0)+dt;if(b.stT>=1){b.stT-=1;b.hp-=STM.dm}}else b.stT=0
 nd-=dt;const al=bots.filter(b=>b.a);if(nd<=0&&al.length>3&&MD.bots>=20){const fr=al.filter(b=>!b.bus&&!b.team&&!b.veh&&Math.hypot(b.x-P.x,b.z-P.z)>70),pl=fr.length?fr:al;die(pl[Math.random()*pl.length|0],0);nd=al.length>40?rnd(5,9):al.length>12?rnd(9,15):rnd(15,25)}
 updB(dt);gzUpd(dt);itUpd(dt);for(let i=tr.length-1;i>=0;i--){tr[i][1]-=dt;if(tr[i][1]<=0){S.remove(tr[i][0]);tr.splice(i,1)}}
 $('al').textContent=bots.filter(b=>b.a).length+1;$('kl').textContent=kills;
-$('hp').style.width=Math.max(0,P.hp)+'%';$('sh').style.width=Math.max(0,P.sh)+'%';{const o=P.os||0;$('os').style.width=o/OSM*100+'%';$('osn').textContent=o>0?'OVERSHIELD '+Math.ceil(o):'';$('osb').classList.toggle('off',o<=0)}hudUpd(dt);$('am').textContent=amTxt();$('mt').innerHTML=SET.zb?'':MN.map((n,i)=>(i==bm?'<b style="color:#ffd23f">':'<span style="opacity:.75">')+n+' '+mats[i]+(i==bm?'</b>':'</span>')).join('<br>');
+$('hp').style.width=Math.max(0,P.hp)+'%';$('sh').style.width=Math.max(0,P.sh)+'%';{const o=Math.ceil(P.os||0);if(o!==hudOS){hudOS=o;$('osn').textContent=o;$('osb').classList.toggle('off',o<=0)}}hudUpd(dt);$('am').textContent=amTxt();$('mt').innerHTML=SET.zb?'':MN.map((n,i)=>(i==bm?'<b style="color:#ffd23f">':'<span style="opacity:.75">')+n+' '+mats[i]+(i==bm?'</b>':'</span>')).join('<br>');
 $('sm').textContent=P.bus&&tm<BUDO?'Bus doors open in '+Math.ceil(BUDO-tm)+'s':P.bus?'Bus: tap Jump to drop ('+Math.max(0,Math.ceil(BU.T-tm))+'s)':P.drop?(P.gl?'Gliding: tap Jump to close, tap again to redeploy':'Freefall: tap Jump to open your glider'):STM.left<=0?'Final circle':STM.cl?'Storm is closing '+Math.ceil(STM.left/MD.spd)+'s':'Storm shrinks in '+Math.ceil(STM.left/MD.spd)+'s';
 $('sm').textContent+=' · storm '+STM.dm+'/s'+(MD.re?' · respawns '+(endgame()?'off':P.lives):'');$('vg').style.opacity=inSt(P)&&!P.bus?1:0;{const ci=P.bus||Math.hypot(C.position.x-STM.x,C.position.z-STM.z)<STM.r;$('stv').style.opacity=ci?0:1;SM.material.opacity=ci?.38:.14}
 if(P.hp<=0&&P.veh)exitCar();if(P.hp<=0&&MD.re&&P.lives>0&&!endgame()){P.lives--;redeploy()}if(P.hp<=0){if(!P.wait){if(MD.rl&&bots.some(b=>b.a&&b.team)){P.wait=1;dropCard(P);P.g.visible=false;$('wt').style.display='block'}else end(0)}else if(!bots.some(b=>b.a&&b.team))end(0)}else if(!bots.some(b=>b.a&&!b.team)&&!rq.length&&!rsp.length)end(1)}
