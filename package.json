@@ -1,7 +1,7 @@
 {
   "name": "storm-island",
   "private": true,
-  "version": "1.38.0",
+  "version": "1.39.0",
   "description": "Storm Island: a 3D battle royale for the browser (touch, keyboard and mouse), made with three.js.",
   "type": "module",
   "scripts": {

@@ -1192,11 +1192,17 @@ function vIn(v,x,z,m){const dx=x-v.x,dz=z-v.z;if(Math.abs(dx)>3.4||Math.abs(dz)>
 function vBlk(v,x,z){const o=BLKX;BLKX=v;let b=0;const s=Math.sin(v.yaw),c=Math.cos(v.yaw);for(const q of[[2.1,.95],[2.1,-.95],[-2.1,.95],[-2.1,-.95],[0,1],[0,-1],[2.25,0],[-2.25,0]]){if(blk(x-s*q[0]+c*q[1],z-c*q[0]-s*q[1],v.y+.3)){b=1;break}}BLKX=o;return b}
 function vOut(v){const s=Math.sin(v.yaw),c=Math.cos(v.yaw);for(const q of[[0,2.8],[0,-2.8],[3.5,0],[-3.5,0],[2,2.8],[-2,2.8],[2,-2.8],[-2,-2.8],[0,4.5],[0,-4.5]]){const x=v.x-s*q[0]+c*q[1],z=v.z-c*q[0]-s*q[1],y=gh(x,z,v.y+1);if(!blk(x,z,y))return[x,z,y]}return[v.x,v.z,v.y+1.6]}
 function enterCar(v){if(v.dead||v.drv)return;P.cr=0;P.veh=v;v.drv=P;P.g.visible=false;v.sp=0;aim=0;P.using=0;feed('Driving: stick steers. Car health '+Math.ceil(v.hp)+'/700')}
-function exitCar(){const v=P.veh;if(!v)return;P.veh=null;v.drv=null;P.g.visible=true;const o=vOut(v);P.x=o[0];P.z=o[1];P.y=o[2];P.vy=0;v.sp*=.3}
-function bExit(b){const v=b.veh;b.veh=null;if(!v)return;v.drv=null;v.sp*=.3;const o=vOut(v);b.x=o[0];b.z=o[1];b.y=o[2];b.vy=0;b.g.visible=true;b.vt=0;b.cc2=8}
+function exitCar(){const v=P.veh;if(!v)return;P.veh=null;v.drv=null;if(v.air){v.air=0;v.vy=0;v.y=gh(v.x,v.z,v.y+.5);v.g.position.y=v.y}P.g.visible=true;const o=vOut(v);P.x=o[0];P.z=o[1];P.y=o[2];P.vy=0;v.sp*=.3}
+function bExit(b){const v=b.veh;b.veh=null;if(!v)return;v.drv=null;if(v.air){v.air=0;v.vy=0;v.y=gh(v.x,v.z,v.y+.5);v.g.position.y=v.y}v.sp*=.3;const o=vOut(v);b.x=o[0];b.z=o[1];b.y=o[2];b.vy=0;b.g.visible=true;b.vt=0;b.cc2=8}
 function vdmg(v,n,by){if(v.dead||!(n>0))return;v.hp-=n;if(v.drv===P){HF=Math.max(HF,.25);snd('hit',.5)}if(v.hp<=0)vBoom(v,by)}
 function vBoom(v,by){v.dead=1;v.hp=0;const d=v.drv;if(d===P)exitCar();else if(d)bExit(d);v.sp=0;v.g.visible=false;const w=new T.Mesh(new T.BoxGeometry(2.1,1.3,4.3),new T.MeshLambertMaterial({color:0x26221f}));w.position.set(v.x,v.y+.65,v.z);w.rotation.y=v.yaw;w.castShadow=true;S.add(w);v.wr=w;if(Math.hypot(v.x-P.x,v.z-P.z)<90)feed(by===P?'You blew up a car':'A car exploded');boom(v.x,v.y+1,v.z,7,70,by===P?null:by,by===P?1:0)}
 // Cars tilt with the ground: the body follows the slope under its four wheels instead of sinking into hills.
+// Car air time: while on the ground the car follows it and remembers how fast it is rising. Over a crest, a ramp end or a
+// jump the ground falls away faster than gravity pulls, so the car leaves the ground, flies on its own speed and lands with a bounce.
+function vAir(v,dt){const g=gh(v.x,v.z,v.y+.5);if(v.air){v.vy-=26*dt;v.y+=v.vy*dt;v.at+=dt;const k=Math.min(1,dt*2.5);v.px=(v.px||0)+(Math.atan2(v.vy,Math.max(6,Math.abs(v.sp)))*Math.sign(v.sp||1)-(v.px||0))*k;v.rl=(v.rl||0)*(1-k);
+ if(v.y<=g){v.y=g;const hit=-v.vy;v.air=0;if(hit>7){v.vy=hit*.22;v.air=v.vy>1.2?1:0;if(v.drv===P){SHK=Math.max(SHK,Math.min(1,hit/22));snd('hit',.4)}if(hit>17)vdmg(v,(hit-17)*6,null);v.sp*=.94}else v.vy=0;if(!v.air){v.at=0;vTilt(v,dt)}}return}
+ const pr=v.y+(v.vy||0)*dt-13*dt*dt;if(g<pr-.12&&Math.abs(v.sp)>9&&(v.vy||0)>-2){v.air=1;v.at=0;v.y=pr;return}
+ const ry=(g-v.y)/Math.max(dt,1e-3);v.vy=Math.max(-14,Math.min(16,(v.vy||0)+(ry-(v.vy||0))*Math.min(1,dt*20)));v.y=g;vTilt(v,dt)}
 function vTilt(v,dt){const Y=v.yaw+Math.PI,c=Math.cos(Y),sn=Math.sin(Y),H=(lx,lz)=>gh(v.x+lx*c+lz*sn,v.z-lx*sn+lz*c,v.y+2.2),hf=H(0,1.7),hb=H(0,-1.7),hr=H(1,0),hl=H(-1,0),k=Math.min(1,dt*12);
 v.px=(v.px||0)+(Math.atan2(hf-hb,3.4)-(v.px||0))*k;v.rl=(v.rl||0)+(Math.atan2(hr-hl,2)-(v.rl||0))*k;v.y=Math.max(v.y,(hf+hb)/2-.05,(hl+hr)/2-.05)}
 // Cars smash wooden builds at once (stone and metal take damage by speed), knock over small props and trees, and shove other cars.
@@ -1206,11 +1212,11 @@ if(u>8)for(const o of cellO(v.x,v.z)){if(o.dead||!(o.hp>0)||o.hx*o.hz>3||o.oy1-o
 if(u>12)for(const t of cellT(v.x,v.z))if(!t.dead&&vIn(v,t[0],t[1],.4)){killTree(t);v.sp*=.75;vdmg(v,25,null)}
 for(const w of vehs){if(w===v||w.dead||w.drv||Math.abs(w.x-v.x)>5||Math.abs(w.z-v.z)>5)continue;if(!vIn(v,w.x,w.z,1.2))continue;const ox=w.x,oz=w.z;w.x+=dx*1.1;w.z+=dz*1.1;if(vBlk(w,w.x,w.z)){w.x=ox;w.z=oz}else{w.yaw+=(Math.random()-.5)*.08;const q=BLKX;BLKX=w;w.y=gh(w.x,w.z,w.y+.5);vTilt(w,1);BLKX=q;w.g.position.set(w.x,w.y,w.z);w.g.rotation.set(-(w.px||0),w.yaw+Math.PI,w.rl||0,'YXZ');v.sp*=.97;if(u>16)vdmg(w,u*.8,v.drv)}}
 v.x=o0;v.z=z0}
-function drive(v,dt,mx,my){const was=vBlk(v,v.x,v.z);v.sp+=(my*26-(my?0:Math.sign(v.sp)*12)-v.sp*.12)*dt;if(!my&&Math.abs(v.sp)<.6)v.sp=0;v.sp=Math.max(-9,Math.min(34,v.sp));const oy=v.yaw;v.yaw-=mx*dt*1.9*Math.max(-1,Math.min(1,v.sp/7));if(!was&&vBlk(v,v.x,v.z))v.yaw=oy;
+function drive(v,dt,mx,my){const was=vBlk(v,v.x,v.z);if(v.air){my*=.08;mx*=.25}v.sp+=(my*26-(my?0:Math.sign(v.sp)*12)-v.sp*.12)*dt;if(!my&&Math.abs(v.sp)<.6)v.sp=0;v.sp=Math.max(-9,Math.min(34,v.sp));const oy=v.yaw;v.yaw-=mx*dt*1.9*Math.max(-1,Math.min(1,v.sp/7));if(!was&&vBlk(v,v.x,v.z))v.yaw=oy;
 const fx=-Math.sin(v.yaw),fz=-Math.cos(v.yaw),dx=fx*v.sp*dt,dz=fz*v.sp*dt;
 if(Math.abs(v.sp)>3)vSmash(v,dx,dz);
 if(was||!vBlk(v,v.x+dx,v.z+dz)){v.x+=dx;v.z+=dz}else if(Math.abs(fx)>.3&&!vBlk(v,v.x+dx,v.z)){v.x+=dx;v.sp*=.95}else if(Math.abs(fz)>.3&&!vBlk(v,v.x,v.z+dz)){v.z+=dz;v.sp*=.95}else{if(Math.abs(v.sp)>14)vdmg(v,(Math.abs(v.sp)-10)*4,null);v.sp*=-.3}
-const L=MD.sz+30;v.x=Math.max(-L,Math.min(L,v.x));v.z=Math.max(-L,Math.min(L,v.z));{const o=BLKX;BLKX=v;v.y=gh(v.x,v.z,v.y+.5);vTilt(v,dt);BLKX=o}
+const L=MD.sz+30;v.x=Math.max(-L,Math.min(L,v.x));v.z=Math.max(-L,Math.min(L,v.z));{const o=BLKX;BLKX=v;vAir(v,dt);BLKX=o}
 if(Math.abs(v.sp)>5)for(const e of[P].concat(bots)){if(e===v.drv||(e===P?(P.hp<=0||P.veh||P.bus||P.drop||P.wait):(!e.a||e.air||e.bus||e.veh))||Math.abs(e.y-v.y)>2||!vIn(v,e.x,e.z,.5)||(e.cc||0)>tm)continue;e.cc=tm+.8;const by=v.drv,n=Math.min(30,Math.round(Math.abs(v.sp)*1.2));
 if(foe(by||{},e)){dmg(e,n);if(e===P&&by)hurtAt(by.x,by.z);if(by===P){e.hb=3;if(SET.dn)dnum(new T.Vector3(e.x,e.y+1.6,e.z),n);hitm(0)}if(e!==P&&e.hp<=0&&e.a)die(e,by===P?1:0,by&&by!==P?by:null)}
 const s=Math.sin(v.yaw),c=Math.cos(v.yaw),r=Math.sign((e.x-v.x)*c-(e.z-v.z)*s)||1,u=Math.abs(v.sp);mv(e,c*r*1.3,-s*r*1.3);e.vy=Math.min(19,7+u*.4);e.on=0;e.y+=.2;if(e===P){P.kx=(-s*Math.sign(v.sp)*.6+c*r*.4)*u;P.kz=(-c*Math.sign(v.sp)*.6-s*r*.4)*u;P.sl=0}else{e.lx=(-s*Math.sign(v.sp)*.6+c*r*.4)*u*.5;e.lz=(-c*Math.sign(v.sp)*.6-s*r*.4)*u*.5}v.sp*=.8}
