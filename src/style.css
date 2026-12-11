@@ -156,3 +156,6 @@ label{display:flex;gap:10px;align-items:center;justify-content:space-between;wid
 #hm.on{animation:hmp .18s ease-out}
 #hm.hd i{background:#ff3b3b;box-shadow:0 0 0 1px rgba(0,0,0,.75),0 0 9px #ff3b3b}
 @keyframes hmp{0%{transform:scale(1.8);opacity:1}100%{transform:scale(1);opacity:1}}
+
+/* Overshield bar: thin light-violet bar above the shield */
+.bar.osb{height:15px;margin-top:0;transition:opacity .25s}.bar.osb i{background:linear-gradient(180deg,#f2ecff,#b9a2ff 55%,#8f72ff)}.bar.osb em{font-size:11px}.bar.osb.off{opacity:.35}
