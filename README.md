@@ -99,7 +99,7 @@ WASD move, Space jump, Shift sprint, Ctrl crouch (standing still) or slide (movi
   - Gull Harbor: a long pier on the biggest lake, two boats and a boathouse.
   - Pump & Go and Pit Stop: gas stations with a shop along the long roads.
   - 22 towns with their own names (Owl Hill, Frostpine, Tumbleweed Ranch, Copper Gulch, Maple Hollow, Kettle Cove, Mossy Mill, Croakwater, Cedar Crossing and more), with houses, barns and towers.
-  - Paved roads with lane lines link every place, with cars parked along them. About 70 drivable cars, lakes and hills.
+  - Paved roads with shoulders, edge lines and a dashed centre line link every place. They curve around steep hills (never steeper than 14%), cross two rivers on bridges with railings, and have street lamps, guardrails on drops and town-name signs. About 95 drivable cars are parked along them, plus lakes, hills and mountain ranges.
 - Place names: the big map shows every name (big places in yellow), the minimap shows roads and buildings, and the name of the place you are in shows under the minimap.
 - Blitz is played in the middle of the island (Neon Heights, Gull Harbor and the towns next to them).
 - Chests move: every chest spot has up to 3 other places nearby (another corner of the room, the other side of the roof), and each match picks one at random. Outdoor chests are put at new random spots every match. About 4 in 5 chests are somewhere else than in your last match. Chests are only placed inside the first storm circle, and small modes get extra chests (about 2 per player).
