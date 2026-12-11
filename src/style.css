@@ -161,3 +161,11 @@ label{display:flex;gap:10px;align-items:center;justify-content:space-between;wid
 
 /* Version label: lobby corner, loading screen and pause menu */
 #ver{position:fixed;right:calc(10px + env(safe-area-inset-right));bottom:calc(6px + env(safe-area-inset-bottom));z-index:60;font-size:12px;font-weight:700;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none;display:none}.lobby #ver{display:block}.pver{display:block;margin-top:10px;font-size:12px;opacity:.75;color:#fff}
+
+#spb{position:fixed;left:calc(186px + env(safe-area-inset-left));top:calc(58px + env(safe-area-inset-top));display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:24px;background:rgba(22,18,44,.62);border:2px solid var(--c);color:#fff;font-weight:800;font-size:14px;line-height:1.1;pointer-events:none;white-space:nowrap;max-width:min(260px,40vw)}
+#spb.off{display:none}
+#spb i{flex:none;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 8%,var(--c) 30%,color-mix(in srgb,var(--c) 55%,#000) 100%);box-shadow:0 0 12px var(--c);position:relative;animation:spbob 1.6s ease-in-out infinite}
+#spb i:before,#spb i:after{content:'';position:absolute;top:11px;width:5px;height:8px;border-radius:3px;background:#15131f}#spb i:before{left:9px}#spb i:after{right:9px}
+#spb span{display:flex;flex-direction:column;overflow:hidden}#spb small{font-size:11px;font-weight:600;opacity:.85;overflow:hidden;text-overflow:ellipsis}
+#spb b{font-size:10px;letter-spacing:1px;color:var(--c)}#spb b u{text-decoration:none;color:rgba(255,255,255,.25)}
+@keyframes spbob{50%{transform:translateY(-3px)}}

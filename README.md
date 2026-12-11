@@ -55,6 +55,10 @@ Tests print their results; a line with `FAIL` or `ERR` means a problem. The GitH
 
 three.js is a normal npm dependency (`three` in `package.json`). To move to a newer version: `npm install three@<version>`, then run `npm run build`, `npm test` and look at the game, because three.js sometimes changes how lights or colours work.
 
+## Sprites
+
+Small elemental companions. Find them in chests (rare chests more often), lying around the island, or dropped by eliminated players. Carry one at a time: it floats by your shoulder, gives a power and levels from 1 to 5 with eliminations and opened chests. Dying drops it. Win while carrying one to add it to your collection, then pick it in the Locker to bring it into your next match. Rare: Tide, Stone, Ember, Gust. Epic: Echo, Shade, Leech, Spark. Legendary: Lucky, Titan. Mythic: Prism, Omen.
+
 ## Modes (pick in the lobby)
 Each mode family has its own original island, built when the page loads; switching to a mode on another island reloads the page.
 - Battle Royale: 100 players, solo, on the big half-moon island with the dam.
