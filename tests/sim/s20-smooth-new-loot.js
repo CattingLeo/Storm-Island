@@ -5,7 +5,7 @@ const t0=Date.now();let bad=[];const ok=(c,m)=>{if(!c)bad.push(m)};
 console.log('rbox verts',p.count,'half extents',mx.map(v=>v.toFixed(3)).join(','),'bad normals',nb,'cached',rbox(.8,1,.5,.2,2)===g);ok(nb==0&&Math.abs(mx[0]-.4)<1e-6&&Math.abs(mx[1]-.5)<1e-6,'rbox shape');
 const t=rbox(.32,.7,.34,.13,1,1);t.computeBoundingBox();console.log('limb rbox (moved down) y',t.boundingBox.min.y.toFixed(2),t.boundingBox.max.y.toFixed(2))}
 // 2. characters keep their parts in the same order
-{const g=mk(0xff0000),c=g.children;console.log('character parts',c.length,'body verts',c[0].geometry.attributes.position.count,'head verts',c[1].geometry.attributes.position.count,'leg->shoe',c[2].children.length,'arm->hand',c[5].children.length);ok(c.length>=11&&c[2].children.length==1&&c[5].children.length==1,'char parts');dress(g,SK[3],SK[3].b);S.remove(g)}
+{const g=mk(0xff0000),c=g.children;console.log('character parts',c.length,'body verts',c[0].geometry.attributes.position.count,'head verts',c[1].geometry.attributes.position.count,'leg->shoe',c[2].children.length,'arm->hand',c[5].children.length);ok(c.length>=11&&c[2].children.length>=1&&c[5].children.length>=1&&c[5].children[0].position.y<-.5,'char parts');dress(g,SK[3],SK[3].b);S.remove(g)}
 MD=mdFor('solo');SET.mode='solo';init();
 // 3. rocks
 {const nr=BX.filter(b=>b[7]).length;console.log('rocks',nr,'rock mesh count',IR&&IR.count,'rock verts',IR.geometry.attributes.position.count);ok(IR&&IR.count==nr&&nr>200,'rock mesh');
