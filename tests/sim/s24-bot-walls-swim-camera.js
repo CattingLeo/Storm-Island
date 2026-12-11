@@ -5,8 +5,8 @@ for(const b of bots){b.bus=1;b.jt=1e9;b.air=0;b.a=0;b.g.visible=false}
 const keys=()=>{for(const q of['w','a','s','d','shift'])k[q]=0;jx=jy=0;sprint=0;firing=0;aim=0;SET.as=0};keys();
 // 1. hidden inside a closed house: a bot outside with a rifle must not hunt you down through the wall
 {let h=null,sp=null;for(const q of HS.slice().sort((u,v)=>Math.hypot(u[0]-STM.x,u[1]-STM.z)-Math.hypot(v[0]-STM.x,v[1]-STM.z))){if(q.length>2)continue;const y=th(q[0],q[1]);let s=null;for(let a=-3;a<=3&&!s;a+=.5)for(let c=-3;c<=1&&!s;c+=.5)if(!blk(q[0]+a,q[1]+c,y+.1)&&!blk(q[0]+a+.4,q[1]+c,y+.1))s=[q[0]+a,q[1]+c];if(!s)continue;const bx=q[0]+17;if(Math.abs(th(bx,q[1])-y)>1.5||blk(bx,q[1],th(bx,q[1])))continue;h=q;sp=s;break}
- ok(!!h,'found a house');P.x=sp[0];P.z=sp[1];P.y=th(P.x,P.z)+.05;P.vy=0;P.on=1;P.hp=100;P.sh=100;P.drop=0;P.gl=0;P.bus=0;
- const b=bots[0];Object.assign(b,{a:1,air:0,bus:0,x:h[0]+17,z:h[1],y:th(h[0]+17,h[1]),hp:100,sh:100,wp:{w:'ar',r:2,mag:30},ar:200,team:0,tm:999,lt:null,km:null,hu:0,te:null,tc:0,lq:0,ls:false,agg:1});b.g.visible=true;
+ ok(!!h,'found a house');addS(h[0],h[1]+5,th(h[0],h[1]),false);// close the front door so the house is really closedP.x=sp[0];P.z=sp[1];P.y=th(P.x,P.z)+.05;P.vy=0;P.on=1;P.hp=100;P.sh=100;P.drop=0;P.gl=0;P.bus=0;
+ const b=bots[0];Object.assign(b,{a:1,air:0,bus:0,x:h[0]+17,z:h[1],y:th(h[0]+17,h[1]),hp:100,sh:100,wp:{w:'ar',r:2,mag:30},ar:200,team:0,tm:999,lt:null,km:null,hu:0,te:null,tc:0,lq:0,ls:false,agg:1,wt:1e9,wx:1,wz:0,lt:null,lc:1e9});// wanders straight away from the house and skips loot runs: only hunting would bring it closerb.g.visible=true;
  const los0=los(b,P);console.log('line of sight from bot to player at start',los0);
  const hp0=P.hp+P.sh;let seen=0,minD=1e9;for(let i=0;i<60*20;i++){upd(1/60);P.x=sp[0];P.z=sp[1];if(b.ls)seen++;minD=Math.min(minD,Math.hypot(b.x-P.x,b.z-P.z))}
  console.log('in storm',inSt(P),'damage taken',hp0-(P.hp+P.sh),'frames bot saw player',seen,'closest bot distance',minD.toFixed(1),'bot alive',!!b.a);
