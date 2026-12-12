@@ -181,3 +181,26 @@ label{display:flex;gap:10px;align-items:center;justify-content:space-between;wid
 .sprc.on{box-shadow:0 0 0 3px #fff,0 0 18px var(--c);background:rgba(255,255,255,.14)}
 
 #sab.none{opacity:.55;box-shadow:0 0 0 3px rgba(255,255,255,.5)}
+/* End screen: big placement, stat tiles, achievements */
+#end{gap:12px;overflow:auto}
+#end #et{font-size:min(22vw,150px);line-height:.9;margin:0;color:#fff;text-shadow:0 6px 0 rgba(20,10,60,.55),0 0 40px rgba(255,210,63,.35);display:flex;flex-direction:column;align-items:center}
+#end #et small{font-size:20px;letter-spacing:.25em;color:#ffd23f;text-shadow:none;margin-bottom:6px}
+#end #et em{font-style:normal;font-size:22px;color:#e8defa;text-shadow:none;margin-top:6px}
+#end.win #et{color:#ffd23f;text-shadow:0 6px 0 rgba(120,60,0,.55),0 0 50px rgba(255,210,63,.7)}
+#est{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#est div{background:rgba(20,12,55,.65);border:2px solid rgba(255,255,255,.75);border-radius:14px;padding:8px 16px;min-width:96px;display:flex;flex-direction:column}
+#est b{font-size:26px;color:#fff}#est span{font-size:13px;color:#cfc3f2}
+#eac{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:720px}
+#eac h3{width:100%;margin:0;color:#ffd23f;font-size:18px}
+.acb{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#ffd23f,#ff9f1c);color:#2a1660;border-radius:12px;padding:6px 12px;text-align:left}
+.acb i{font-style:normal;font-size:22px}.acb b{font-size:15px;margin-right:4px}.acb span{font-size:12px}
+.acn{color:#e8defa}#end #es{margin:0;max-width:720px}
+.achl{margin-top:8px}.achl summary{cursor:pointer;color:#ffd23f;font-weight:bold;font-size:17px;padding:4px 0}
+.achl div{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px;margin-top:6px}
+.achl p{margin:0;padding:6px 9px;border-radius:10px;background:rgba(255,255,255,.08);opacity:.55;display:flex;flex-direction:column;text-align:left}
+.achl p.on{opacity:1;background:linear-gradient(135deg,rgba(255,210,63,.95),rgba(255,159,28,.95));color:#2a1660}
+.achl p b{font-size:14px}.achl p span{font-size:12px}
+/* Reload: reboots left, beside the minimap */
+#rbb{position:fixed;left:calc(186px + env(safe-area-inset-left));top:calc(58px + env(safe-area-inset-top));align-items:center;gap:8px;padding:4px 14px 4px 4px;border-radius:24px;background:rgba(22,18,44,.62);border:2px solid #57e389;color:#fff;font-weight:800;font-size:16px;pointer-events:none;z-index:6}
+#rbb i{font-style:normal;width:32px;height:32px;border-radius:50%;background:#57e389;color:#123;display:flex;align-items:center;justify-content:center;font-size:22px}
+#rbb em{font-style:normal}#rbb.none{border-color:#ff6a4d}#rbb.none i{background:#ff6a4d}
