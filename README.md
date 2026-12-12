@@ -57,7 +57,7 @@ three.js is a normal npm dependency (`three` in `package.json`). To move to a ne
 
 ## Sprites
 
-Small elemental companions. Find them in chests (rare chests more often), lying around the island, or dropped by eliminated players. Carry one at a time: it floats by your shoulder, gives a power and levels from 1 to 5 with eliminations and opened chests. Dying drops it. Win while carrying one to add it to your collection, then pick it in the Locker to bring it into your next match. Sprites ride on your back, and each has an ability on the Ability button (key Q) with a cooldown. The Sprites tab in the lobby shows all of them with a 3D preview. Rare: Tide, Stone, Ember, Gust. Epic: Echo, Shade, Leech, Spark. Legendary: Lucky, Titan. Mythic: Prism, Omen.
+Small elemental companions, only in Battle Royale (not Reload or Blitz). Find them in chests (rare chests more often), lying around the island, or dropped by eliminated players. Carry one at a time: it floats by your shoulder, gives a power and levels from 1 to 5 with eliminations and opened chests. Dying drops it. Win while carrying one to add it to your collection, then pick it in the Locker to bring it into your next match. Sprites ride on your back, and each has an ability on the Ability button (key Q) with a cooldown. The Sprites tab in the lobby shows all of them with a 3D preview. Rare: Tide, Stone, Ember, Gust. Epic: Echo, Shade, Leech, Spark. Legendary: Lucky, Titan. Mythic: Prism, Omen.
 
 ## Modes (pick in the lobby)
 Each mode family has its own original island, built when the page loads; switching to a mode on another island reloads the page.
