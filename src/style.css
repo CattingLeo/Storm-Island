@@ -162,7 +162,7 @@ label{display:flex;gap:10px;align-items:center;justify-content:space-between;wid
 /* Version label: lobby corner, loading screen and pause menu */
 #ver{position:fixed;right:calc(10px + env(safe-area-inset-right));bottom:calc(6px + env(safe-area-inset-bottom));z-index:60;font-size:12px;font-weight:700;color:#fff;opacity:.75;text-shadow:0 1px 2px #000;pointer-events:none;display:none}.lobby #ver{display:block}.pver{display:block;margin-top:10px;font-size:12px;opacity:.75;color:#fff}
 
-#spb{position:fixed;left:calc(186px + env(safe-area-inset-left));top:calc(58px + env(safe-area-inset-top));display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:24px;background:rgba(22,18,44,.62);border:2px solid var(--c);color:#fff;font-weight:800;font-size:14px;line-height:1.1;pointer-events:none;white-space:nowrap;max-width:min(260px,40vw)}
+#spb{position:fixed;left:calc(186px + env(safe-area-inset-left));top:calc(58px + env(safe-area-inset-top));display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:24px;background:rgba(22,18,44,.62);border:2px solid var(--c);color:#fff;font-weight:800;font-size:14px;line-height:1.1;pointer-events:auto;cursor:pointer;white-space:nowrap;max-width:min(260px,40vw)}
 #spb.off{display:none}
 #spb i{flex:none;width:28px;height:34px;border-radius:45% 45% 22% 22%;background:radial-gradient(circle at 35% 30%,#fff 0 8%,var(--c) 30%,color-mix(in srgb,var(--c) 55%,#000) 100%);box-shadow:0 0 12px var(--c);position:relative;animation:spbob 1.6s ease-in-out infinite}
 #spb i:before,#spb i:after{content:'';position:absolute;top:11px;width:5px;height:8px;border-radius:3px;background:#15131f}#spb i:before{left:9px}#spb i:after{right:9px}
@@ -179,3 +179,5 @@ label{display:flex;gap:10px;align-items:center;justify-content:space-between;wid
 .sprc img,.sprc i{width:100%;aspect-ratio:1;display:block;border-radius:50%}.sprc i{width:60%;margin:20%}
 .sprc.lk img{filter:saturate(.35) brightness(.75)}.sprc b{display:block;font-size:14px}.sprc em{font-style:normal;font-size:12px;font-weight:800;color:var(--c)}.sprc small{display:block;font-size:11px;opacity:.75}
 .sprc.on{box-shadow:0 0 0 3px #fff,0 0 18px var(--c);background:rgba(255,255,255,.14)}
+
+#sab.none{opacity:.55;box-shadow:0 0 0 3px rgba(255,255,255,.5)}
