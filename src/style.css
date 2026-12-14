@@ -204,3 +204,8 @@ label{display:flex;gap:10px;align-items:center;justify-content:space-between;wid
 #rbb{position:fixed;left:calc(186px + env(safe-area-inset-left));top:calc(58px + env(safe-area-inset-top));align-items:center;gap:8px;padding:4px 14px 4px 4px;border-radius:24px;background:rgba(22,18,44,.62);border:2px solid #57e389;color:#fff;font-weight:800;font-size:16px;pointer-events:none;z-index:6}
 #rbb i{font-style:normal;width:32px;height:32px;border-radius:50%;background:#57e389;color:#123;display:flex;align-items:center;justify-content:center;font-size:22px}
 #rbb em{font-style:normal}#rbb.none{border-color:#ff6a4d}#rbb.none i{background:#ff6a4d}
+/* Visualized sounds around the crosshair */
+#vse{position:fixed;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:4}
+#vse .vs{position:absolute;left:0;top:0;font-style:normal;font-size:26px;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.7))}
+#vse .vs.gun{color:#ff8a2a;font-size:30px}#vse .vs.chest{color:#ffd23f}#vse .vs.step{font-size:24px}
+#fpb{right:calc(66px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));width:44px;height:44px;font-size:20px;display:flex;align-items:center;justify-content:center}
