@@ -208,3 +208,12 @@ label{display:flex;gap:10px;align-items:center;justify-content:space-between;wid
 #vse{position:fixed;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:4}
 #vse .vs{position:absolute;left:0;top:0;font-style:normal;font-size:26px;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.7))}
 #vse .vs.gun{color:#ff8a2a;font-size:30px}#vse .vs.chest{color:#ffd23f}#vse .vs.step{font-size:24px}
+/* Holiday update: lobby snowfall, logo ribbon, the holiday row with the daily present */
+#xsn{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#xsn i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(255,255,255,.8);animation:xsf linear infinite}
+@keyframes xsf{0%{transform:translate(0,0)}100%{transform:translate(var(--dx),calc(100vh + 24px))}}
+#start>*:not(#xsn){z-index:1}
+body.xm #logo{position:relative}body.xm #logo::after{content:'Holiday';position:absolute;left:58%;top:-6px;font:700 11px/1 system-ui,sans-serif;font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:#d62835;border:2px solid #fff;border-radius:8px;padding:3px 7px;-webkit-text-stroke:0;text-shadow:none;transform:rotate(8deg)}
+.xmr{background:linear-gradient(135deg,rgba(214,40,53,.55),rgba(31,138,74,.55));border:2px solid rgba(255,255,255,.8);border-radius:12px;padding:8px;margin-top:6px}
+.xmr span{flex-basis:100%;text-align:center;font-size:14px;opacity:.95}.xmr .xmm{color:#ffe066;font-weight:700}
+.xmr button{font:inherit;font-size:16px;padding:8px 14px;border-radius:10px;border:2px solid #fff;background:#ffd23f;color:#1b1340;cursor:pointer}.xmr button:disabled{background:rgba(255,255,255,.3);color:#fff;cursor:default}
