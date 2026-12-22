@@ -221,8 +221,9 @@ body.xm #logo{position:relative}body.xm #logo::after{content:'Holiday';position:
 #fsc{inset:0;display:none;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 0,transparent 45.5vmin,#000 46.2vmin)}
 #fsc svg{position:absolute;left:50%;top:50%;width:92vmin;height:92vmin;transform:translate(-50%,-50%)}
 body.ads #ch{opacity:0}
-.xpgr{flex-basis:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.xpgr{flex-basis:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.xmr .xpg.xmd{grid-column:span 5;flex-direction:row;justify-content:center;gap:10px;border-color:#ffd23f}
 .xmr .xpg{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 4px;font-size:13px;border-radius:10px;border:2px solid rgba(255,255,255,.7);background:rgba(16,10,48,.55);color:#fff;line-height:1.1}
 .xmr .xpg i{font-style:normal;font-size:24px}.xmr .xpg small{font-size:11px;opacity:.85;text-align:center}
 .xmr .xpg.rd{background:#ffd23f;color:#1b1340;border-color:#fff;animation:xpgp 1.2s ease-in-out infinite}.xmr .xpg.op{background:rgba(47,163,90,.45)}.xmr .xpg.lk{opacity:.55}.xmr .xpg:disabled{background:rgba(16,10,48,.4);color:#fff}
 @keyframes xpgp{50%{transform:scale(1.06)}}
+.xmr .xpg.rd b{color:#1b1340}.xmr .xpa{margin-top:2px}
