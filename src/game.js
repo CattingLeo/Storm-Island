@@ -1621,40 +1621,42 @@ sRV:{d:1.2,g:.7,gun:1,f:(a,R,r,j,fa)=>sbGun(a,R,r,j,fa,{ck:1.2,ckd:.006,bo:1,bd:
 sSG:{d:1.2,g:.75,gun:1,f:(a,R,r,j,fa)=>sbGun(a,R,r,j,fa,{ck:.9,ckd:.006,bo:1,bd:.07,lp:1500,f0:100,f1:38,fd:.1,th:1.2,tl:.55,td:.28,tc:900,m:[[.4,.4,1700],[.52,.45,1350]],dr:3})},
 sSN:{d:1.9,g:.8,gun:1,f:(a,R,r,j,fa)=>sbGun(a,R,r,j,fa,{ck:1.3,ckd:.006,bo:1,bd:.05,lp:2400,f0:120,f1:34,fd:.11,th:1.1,tl:.55,td:.42,tc:900,m:[[.65,.32,2400],[.8,.35,1900]],dr:3,ec:[[.2,.3,1200],[.41,.18,900],[.66,.1,700]]})},
 sRPG:{d:1.9,g:.7,gun:1,f:(a,R,r,j,fa)=>{sbT(a,R,0,90*j(),30,.2,.2,1,.002);sbN(a,R,0,.006,.6,12000,2000,r);sbN(a,R,0,.12,.8,900,60,r,.002);sbN(a,R,.02,.45,.55,[700,2800],400,r,.15);sbN(a,R,.02,.5,.15,9000,4000,r,.05);sbD(a,2.4);sbE(a,R,[[.24,.25,900],[.5,.12,600]])}},
-hit:{d:.12,g:.42,pv:.04,f:(a,R,r,j)=>{sbN(a,R,0,.004,.6,10000,3000,r);sbT(a,R,0,2600*j(),2300,.02,.016,.6);sbT(a,R,0,1250*j(),1150,.02,.025,.35)}},
-hs:{d:1,g:.5,pv:.03,f:(a,R,r,j)=>{const f=1850*j();sbN(a,R,0,.003,.7,12000,4000,r);[[1,1,.35],[2,.25,.2],[2.76,.55,.18],[4.1,.2,.08],[5.4,.15,.06]].forEach(([m,g,d])=>sbT(a,R,0,f*m,f*m,.01,d,g,.0005))}},
-elim:{d:1.1,g:.6,pv:0,f:(a,R,r,j)=>{sbT(a,R,0,95,45,.1,.12,1,.002);sbT(a,R,.02,1318.5,1318.5,.01,.22,.45,.002,.25);sbT(a,R,.09,1975.5,1975.5,.01,.35,.5,.002,.2);sbN(a,R,.09,.25,.12,14000,6000,r,.01)}},
-pick:{d:.3,g:.38,f:(a,R,r,j)=>{sbN(a,R,0,.05,.6,[1500,5000],900,r,.02);sbT(a,R,.01,650*j(),1500,.05,.05,.45,.004)}},
-chest:{d:2,g:.55,pv:.02,f:(a,R,r,j)=>{sbT(a,R,0,180,120,.03,.05,.6);sbN(a,R,0,.03,.6,1500,100,r);
+hit:{d:.12,g:.294,pv:.04,f:(a,R,r,j)=>{sbN(a,R,0,.004,.6,10000,3000,r);sbT(a,R,0,2600*j(),2300,.02,.016,.6);sbT(a,R,0,1250*j(),1150,.02,.025,.35)}},
+hs:{d:1,g:.35,pv:.03,f:(a,R,r,j)=>{const f=1850*j();sbN(a,R,0,.003,.7,12000,4000,r);[[1,1,.35],[2,.25,.2],[2.76,.55,.18],[4.1,.2,.08],[5.4,.15,.06]].forEach(([m,g,d])=>sbT(a,R,0,f*m,f*m,.01,d,g,.0005))}},
+elim:{d:1.1,g:.3,pv:0,f:(a,R,r,j)=>{sbT(a,R,0,95,45,.1,.12,1,.002);sbT(a,R,.02,1318.5,1318.5,.01,.22,.45,.002,.25);sbT(a,R,.09,1975.5,1975.5,.01,.35,.5,.002,.2);sbN(a,R,.09,.25,.12,14000,6000,r,.01)}},
+pick:{d:.3,g:.19,f:(a,R,r,j)=>{sbN(a,R,0,.05,.6,[1500,5000],900,r,.02);sbT(a,R,.01,650*j(),1500,.05,.05,.45,.004)}},
+chest:{d:2,g:.275,pv:.02,f:(a,R,r,j)=>{sbT(a,R,0,180,120,.03,.05,.6);sbN(a,R,0,.03,.6,1500,100,r);
 for(let t=.04,q=0;t<.32;q++){const iv=1/(50+q*4);sbT(a,R,t,760*j(),740,.01,.005,.22*Math.sin(Math.PI*(t-.04)/.28));sbT(a,R,t,1460*j(),1460,.01,.004,.12*Math.sin(Math.PI*(t-.04)/.28));t+=iv}
 [1046.5,1318.5,1568,2093,2637].forEach((f,i)=>sbT(a,R,.2+i*.05,f,f,.01,.5,.32,.003,.25));sbN(a,R,.22,.5,.1,14000,7000,r,.05)}},
-chime:{d:1.3,g:.13,pv:.01,n:2,f:(a,R,r,j)=>{[1568,2093,2637].forEach((f,i)=>sbT(a,R,i*.04,f*(1+(r()-.5)*.004),f,.01,.35,.3,.15))}},
-hurt:{d:.42,g:.55,f:(a,R,r,j)=>{sbT(a,R,0,120*j(),48,.08,.09,1,.001);sbN(a,R,0,.05,.7,900,60,r,.002);sbN(a,R,.004,.03,.3,3000,800,r);sbD(a,1.6)}},
-swg:{d:.45,g:.32,f:(a,R,r,j)=>sbN(a,R,0,.06,.7,[500*j(),2600],300,r,.07)},
-imp0:{d:.4,g:.6,f:(a,R,r,j)=>{sbN(a,R,0,.006,.8,9000,1200,r);[[210,.09,1],[390,.06,.7],[640,.04,.5],[1100,.025,.3]].forEach(([f,d,g])=>sbT(a,R,0,f*j(),f*.97,.05,d,g));sbT(a,R,0,120,70,.05,.05,.6);sbD(a,1.8)}},
-imp1:{d:.45,g:.6,f:(a,R,r,j)=>{sbN(a,R,0,.005,.9,10000,1500,r);sbN(a,R,0,.05,.7,2500,150,r,.001);sbG(a,R,.01,.18,26,.003,.3,5000,1200,r,.6);sbT(a,R,0,420*j(),400,.02,.02,.4);sbT(a,R,0,980*j(),980,.02,.012,.25);sbT(a,R,0,110,60,.05,.05,.6);sbD(a,1.8)}},
-imp2:{d:1,g:.5,f:(a,R,r,j)=>{sbN(a,R,0,.004,.8,12000,2000,r);[[520,.4,.8],[1340,.3,.6],[2210,.22,.5],[3610,.15,.35],[4800,.1,.2]].forEach(([f,d,g])=>sbT(a,R,0,f*j(),f,.01,d,g));sbT(a,R,0,130,70,.05,.05,.5)}},
-bld0:{d:.45,g:.55,f:(a,R,r,j)=>{sbT(a,R,0,95*j(),55,.06,.06,1);[[260,.07,.6],[520,.05,.4],[900,.03,.3]].forEach(([f,d,g])=>sbT(a,R,0,f*j(),f,.01,d,g));sbN(a,R,0,.03,.5,3000,200,r);sbG(a,R,.02,.12,12,.004,.25,4000,800,r);sbD(a,1.6)}},
-bld1:{d:.5,g:.55,f:(a,R,r,j)=>{sbT(a,R,0,85*j(),50,.06,.07,1);sbN(a,R,0,.07,.7,1500,120,r,.001);sbG(a,R,0,.25,40,.003,.4,3500,600,r,.8);sbD(a,1.6)}},
-bld2:{d:.8,g:.5,f:(a,R,r,j)=>{sbT(a,R,0,90*j(),50,.06,.06,1);[[330,.25,.5],[840,.18,.4],[1520,.12,.3],[2600,.08,.2]].forEach(([f,d,g])=>sbT(a,R,0,f*j(),f,.01,d,g));sbN(a,R,0,.004,.6,12000,2000,r)}},
-rlo:{d:.3,g:.42,f:(a,R,r,j)=>{sbK(a,R,0,1,3200*j(),r);sbN(a,R,.05,.06,.35,3500,1200,r,.03);sbK(a,R,.13,.5,2400*j(),r)}},
-rli:{d:.35,g:.48,f:(a,R,r,j)=>{sbN(a,R,0,.015,.9,4000,300,r);sbT(a,R,0,1800*j(),1800,.01,.02,.4);sbT(a,R,0,200,120,.03,.03,.6);sbK(a,R,.12,.7,3500*j(),r);sbN(a,R,.13,.04,.3,4000,1000,r,.02);sbK(a,R,.2,1,2600*j(),r)}},
-heal:{d:1.1,g:.36,pv:.02,f:(a,R,r,j)=>{sbT(a,R,0,700,1400,.35,.3,.4,.1);sbT(a,R,0,1050,2100,.35,.3,.25,.1);sbN(a,R,0,.2,.15,9000,3500,r,.15)}},
-stS:{d:.16,g:.4,n:4,pv:.08,f:(a,R,r,j)=>{sbT(a,R,0,90*j(),60,.02,.02,.5);sbG(a,R,0,.07,18,.0025,.7,5000*j(),1300,r,.05)}},
-stD:{d:.14,g:.4,n:4,pv:.08,f:(a,R,r,j)=>{sbT(a,R,0,110*j(),70,.025,.025,.7);sbN(a,R,0,.025,.4,1800*j(),200,r,.001);sbG(a,R,0,.03,6,.002,.2,4000,800,r)}},
-ldS:{d:.4,g:.5,n:2,f:(a,R,r,j)=>{sbT(a,R,0,80,40,.08,.08,1);sbN(a,R,0,.06,.6,1200,60,r,.002);sbG(a,R,0,.12,40,.003,.6,5000,1200,r,.1)}},
-ldD:{d:.35,g:.5,n:2,f:(a,R,r,j)=>{sbT(a,R,0,80,40,.08,.08,1);sbN(a,R,0,.06,.7,1400,60,r,.002);sbG(a,R,0,.05,8,.003,.2,3500,600,r)}},
-swm:{d:.75,g:.3,f:(a,R,r,j)=>{sbN(a,R,0,.15,.6,[800,2500],300,r,.08);for(let q=0;q<7;q++){const f=600+r()*900;sbT(a,R,.05+r()*.25,f,f*1.6,.02,.015,.15)}}},
-glo:{d:.75,g:.4,f:(a,R,r,j)=>{for(let i=0;i<4;i++)sbN(a,R,i*.06,.03,1-i*.2,1400,250,r,.008);sbN(a,R,0,.2,.4,[500,1800],200,r,.1)}},
-splat:{d:.25,g:.5,f:(a,R,r,j)=>{sbN(a,R,0,.05,.8,2000,150,r,.001);sbG(a,R,0,.08,20,.002,.5,6000,1500,r,.3);sbT(a,R,0,140,80,.03,.03,.5)}},
-jingle:{d:1.1,g:.3,pv:.02,f:(a,R,r,j)=>{for(let q=0;q<16;q++){const t=q*.035+r()*.03,f=3100+r()*1500;[[1,.07,.5],[1.52,.05,.3],[2.1,.03,.2]].forEach(([m,d,g])=>sbT(a,R,t,f*m,f*m,.01,d*(1+q/12),g*(1-q/22)))}}},
-boom:{d:2.2,g:.9,f:(a,R,r,j)=>{sbN(a,R,0,.012,.8,12000,1500,r);sbN(a,R,0,.33*j(),1,[2400,180],30,r,.004);sbT(a,R,0,70*j(),24,.4,.45,1.2,.002);sbN(a,R,.05,.9,.45,[500,120],20,r,.06);sbG(a,R,.08,.9,60,.004,.35,4000,800,r,1.8);sbD(a,3);sbC(a,R,.061,.4,900);sbC(a,R,.089,.3,700)}}};
+chime:{d:1.3,g:.065,pv:.01,n:2,f:(a,R,r,j)=>{[1568,2093,2637].forEach((f,i)=>sbT(a,R,i*.04,f*(1+(r()-.5)*.004),f,.01,.35,.3,.15))}},
+hurt:{d:.42,g:.275,f:(a,R,r,j)=>{sbT(a,R,0,120*j(),48,.08,.09,1,.001);sbN(a,R,0,.05,.7,900,60,r,.002);sbN(a,R,.004,.03,.3,3000,800,r);sbD(a,1.6)}},
+swg:{d:.45,g:.16,f:(a,R,r,j)=>sbN(a,R,0,.06,.7,[500*j(),2600],300,r,.07)},
+imp0:{d:.4,g:.3,f:(a,R,r,j)=>{sbN(a,R,0,.006,.8,9000,1200,r);[[210,.09,1],[390,.06,.7],[640,.04,.5],[1100,.025,.3]].forEach(([f,d,g])=>sbT(a,R,0,f*j(),f*.97,.05,d,g));sbT(a,R,0,120,70,.05,.05,.6);sbD(a,1.8)}},
+imp1:{d:.45,g:.3,f:(a,R,r,j)=>{sbN(a,R,0,.005,.9,10000,1500,r);sbN(a,R,0,.05,.7,2500,150,r,.001);sbG(a,R,.01,.18,26,.003,.3,5000,1200,r,.6);sbT(a,R,0,420*j(),400,.02,.02,.4);sbT(a,R,0,980*j(),980,.02,.012,.25);sbT(a,R,0,110,60,.05,.05,.6);sbD(a,1.8)}},
+imp2:{d:1,g:.25,f:(a,R,r,j)=>{sbN(a,R,0,.004,.8,12000,2000,r);[[520,.4,.8],[1340,.3,.6],[2210,.22,.5],[3610,.15,.35],[4800,.1,.2]].forEach(([f,d,g])=>sbT(a,R,0,f*j(),f,.01,d,g));sbT(a,R,0,130,70,.05,.05,.5)}},
+bld0:{d:.45,g:.275,f:(a,R,r,j)=>{sbT(a,R,0,95*j(),55,.06,.06,1);[[260,.07,.6],[520,.05,.4],[900,.03,.3]].forEach(([f,d,g])=>sbT(a,R,0,f*j(),f,.01,d,g));sbN(a,R,0,.03,.5,3000,200,r);sbG(a,R,.02,.12,12,.004,.25,4000,800,r);sbD(a,1.6)}},
+bld1:{d:.5,g:.275,f:(a,R,r,j)=>{sbT(a,R,0,85*j(),50,.06,.07,1);sbN(a,R,0,.07,.7,1500,120,r,.001);sbG(a,R,0,.25,40,.003,.4,3500,600,r,.8);sbD(a,1.6)}},
+bld2:{d:.8,g:.25,f:(a,R,r,j)=>{sbT(a,R,0,90*j(),50,.06,.06,1);[[330,.25,.5],[840,.18,.4],[1520,.12,.3],[2600,.08,.2]].forEach(([f,d,g])=>sbT(a,R,0,f*j(),f,.01,d,g));sbN(a,R,0,.004,.6,12000,2000,r)}},
+rlo:{d:.3,g:.294,f:(a,R,r,j)=>{sbK(a,R,0,1,3200*j(),r);sbN(a,R,.05,.06,.35,3500,1200,r,.03);sbK(a,R,.13,.5,2400*j(),r)}},
+rli:{d:.35,g:.336,f:(a,R,r,j)=>{sbN(a,R,0,.015,.9,4000,300,r);sbT(a,R,0,1800*j(),1800,.01,.02,.4);sbT(a,R,0,200,120,.03,.03,.6);sbK(a,R,.12,.7,3500*j(),r);sbN(a,R,.13,.04,.3,4000,1000,r,.02);sbK(a,R,.2,1,2600*j(),r)}},
+heal:{d:1.1,g:.18,pv:.02,f:(a,R,r,j)=>{sbT(a,R,0,700,1400,.35,.3,.4,.1);sbT(a,R,0,1050,2100,.35,.3,.25,.1);sbN(a,R,0,.2,.15,9000,3500,r,.15)}},
+stS:{d:.16,g:.2,n:4,pv:.08,f:(a,R,r,j)=>{sbT(a,R,0,90*j(),60,.02,.02,.5);sbG(a,R,0,.07,18,.0025,.7,5000*j(),1300,r,.05)}},
+stD:{d:.14,g:.2,n:4,pv:.08,f:(a,R,r,j)=>{sbT(a,R,0,110*j(),70,.025,.025,.7);sbN(a,R,0,.025,.4,1800*j(),200,r,.001);sbG(a,R,0,.03,6,.002,.2,4000,800,r)}},
+ldS:{d:.4,g:.25,n:2,f:(a,R,r,j)=>{sbT(a,R,0,80,40,.08,.08,1);sbN(a,R,0,.06,.6,1200,60,r,.002);sbG(a,R,0,.12,40,.003,.6,5000,1200,r,.1)}},
+ldD:{d:.35,g:.25,n:2,f:(a,R,r,j)=>{sbT(a,R,0,80,40,.08,.08,1);sbN(a,R,0,.06,.7,1400,60,r,.002);sbG(a,R,0,.05,8,.003,.2,3500,600,r)}},
+swm:{d:.75,g:.15,f:(a,R,r,j)=>{sbN(a,R,0,.15,.6,[800,2500],300,r,.08);for(let q=0;q<7;q++){const f=600+r()*900;sbT(a,R,.05+r()*.25,f,f*1.6,.02,.015,.15)}}},
+glo:{d:.75,g:.2,f:(a,R,r,j)=>{for(let i=0;i<4;i++)sbN(a,R,i*.06,.03,1-i*.2,1400,250,r,.008);sbN(a,R,0,.2,.4,[500,1800],200,r,.1)}},
+splat:{d:.25,g:.25,f:(a,R,r,j)=>{sbN(a,R,0,.05,.8,2000,150,r,.001);sbG(a,R,0,.08,20,.002,.5,6000,1500,r,.3);sbT(a,R,0,140,80,.03,.03,.5)}},
+jingle:{d:1.1,g:.15,pv:.02,f:(a,R,r,j)=>{for(let q=0;q<16;q++){const t=q*.035+r()*.03,f=3100+r()*1500;[[1,.07,.5],[1.52,.05,.3],[2.1,.03,.2]].forEach(([m,d,g])=>sbT(a,R,t,f*m,f*m,.01,d*(1+q/12),g*(1-q/22)))}}},
+boom:{d:2.2,g:.9,ns:1,f:(a,R,r,j)=>{sbN(a,R,0,.012,.8,12000,1500,r);sbN(a,R,0,.33*j(),1,[2400,180],30,r,.004);sbT(a,R,0,70*j(),24,.4,.45,1.2,.002);sbN(a,R,.05,.9,.45,[500,120],20,r,.06);sbG(a,R,.08,.9,60,.004,.35,4000,800,r,1.8);sbD(a,3);sbC(a,R,.061,.4,900);sbC(a,R,.089,.3,700)}}};
 SBV.shot=SBV.sAR;SBV.chop=SBV.swg;
 const SBK={b:{},w:0,v:0,q:null};
 function sbMk(t){const fa=t.endsWith('~'),V=SBV[fa?t.slice(0,-1):t];if(!V)return null;const R=AC2.sampleRate,L=[];let s0=7;for(const c of t)s0=(s0*31+c.charCodeAt(0))%2147483000;
-for(let k=0;k<(V.n||3);k++){let rs=(s0+k*7919)%2147483646+1;const r=()=>(rs=rs*16807%2147483647)/2147483647,j=()=>1+(r()-.5)*.1,n=Math.ceil(V.d*R),a=new Float32Array(n);V.f(a,R,r,j,fa);
+for(let k=0;k<(V.n||3);k++){let rs=(s0+k*7919)%2147483646+1;const r=()=>(rs=rs*16807%2147483647)/2147483647,j=()=>1+(r()-.5)*.1,n=Math.ceil(V.d*R),a=new Float32Array(n);V.f(a,R,r,j,fa);if(!V.gun&&!V.ns)sbSm(a,R,V.lp||5200);
 let m=0;for(let i=0;i<n;i++){const x=Math.abs(a[i]);if(x>m)m=x}const g=m>0?.95/m:0,fd=Math.min(n,Math.floor(R*.012));for(let i=0;i<n;i++)a[i]*=g;for(let i=0;i<fd;i++)a[n-1-i]*=i/fd;
 const b=AC2.createBuffer(1,n,R);b.getChannelData(0).set(a);L.push(b)}return L}
+// Smoothing for non-gun sounds (v1.55): two gentle low-pass passes and a 5 ms fade-in, so nothing clicks or hisses.
+function sbSm(a,R,lp){const al=1-Math.exp(-2*Math.PI*lp/R);let s1=0,s2=0;for(let i=0;i<a.length;i++){s1+=al*(a[i]-s1);s2+=al*(s1-s2);a[i]=s2}const fi=Math.floor(R*.005);for(let i=0;i<fi&&i<a.length;i++)a[i]*=i/fi}
 function sbGet(t){let L=SBK.b[t];if(L===undefined)L=SBK.b[t]=sbMk(t);return L}
 // Make the whole bank in the background, one sound per short timer tick, so the first shot of each gun doesn't stutter.
 function sbWarm(){SBK.w=1;const ks=Object.keys(SBV).filter(k=>k!='shot'&&k!='chop');ks.unshift('sAR','sSMG','sSG','hit','hs','pick');for(const k of Object.keys(SBV))if(SBV[k].gun)ks.push(k+'~');
@@ -1665,8 +1667,8 @@ const L=sbGet(k);if(!L||!L.length)return 0;const s=AC2.createBufferSource(),g=AC
 s.playbackRate.value=1+(Math.random()-.5)*(V.pv??.07);g.gain.value=vol;s.connect(g);g.connect(sndDest(pos));SBK.v++;s.onended=()=>{SBK.v--;try{g.disconnect()}catch(e){}};s.start(AC2.currentTime);return 1}
 // Storm rumble: a low, rolling roar while you're inside the storm.
 function stmHum(){const on=run&&!P.bus&&P.hp>0&&inSt(P);if(!SFX.sm){if(!on)return;try{if(!NBF){const r=AC2.sampleRate,b=AC2.createBuffer(1,r,r),d=b.getChannelData(0);for(let i=0;i<r;i++)d[i]=Math.random()*2-1;NBF=b}
-const s=AC2.createBufferSource(),f=AC2.createBiquadFilter(),g=AC2.createGain();s.buffer=NBF;s.loop=true;s.playbackRate.value=.5;f.type='lowpass';f.frequency.value=230;f.Q.value=1.3;g.gain.value=0;s.connect(f);f.connect(g);g.connect(sndOut());s.start();SFX.sm={s,g,f}}catch(e){return}}
-const n=AC2.currentTime;SFX.sm.g.gain.setTargetAtTime(on?.2:0,n,.5);SFX.sm.f.frequency.setTargetAtTime(on?200+60*Math.sin(n*.9):200,n,.6)}
+const s=AC2.createBufferSource(),f=AC2.createBiquadFilter(),g=AC2.createGain();s.buffer=NBF;s.loop=true;s.playbackRate.value=.5;f.type='lowpass';f.frequency.value=180;f.Q.value=.8;g.gain.value=0;s.connect(f);f.connect(g);g.connect(sndOut());s.start();SFX.sm={s,g,f}}catch(e){return}}
+const n=AC2.currentTime;SFX.sm.g.gain.setTargetAtTime(on?.085:0,n,1.2);SFX.sm.f.frequency.setTargetAtTime(on?180+40*Math.sin(n*.5):180,n,1.5)}
 function snd(t,v,pos){if(!SET.snd||v===0||!AC2)return;if(AC2.state!=='running')return;if(!SBK.w)sbWarm();try{if(sbPlay(t,v,pos))return}catch(e){}try{const q=SNX[t],n=AC2.currentTime,o=AC2.createOscillator(),g=AC2.createGain(),out=sndDest(pos);o.type=q[3];o.frequency.setValueAtTime(q[0],n);o.frequency.exponentialRampToValueAtTime(Math.max(20,q[1]),n+q[2]);g.gain.setValueAtTime(Math.max(.0006,q[4]*(v===undefined?1:v)),n);g.gain.exponentialRampToValueAtTime(.0005,n+q[2]);o.connect(g);g.connect(out);o.start(n);o.stop(n+q[2]+.02);if(SNZ[t])sndN(SNZ[t],v===undefined?1:v,n,out)}catch(e){}}
 for(const ev of['pointerdown','pointerup','touchstart','touchend','mousedown','click','keydown'])document.addEventListener(ev,initAudio,{capture:true,passive:true});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC2&&AC2.state!=='running')try{AC2.resume().catch(()=>{})}catch(e){}});
 // 3D sound: a sound with a position is panned left/right by where it is relative to the camera, gets duller (low-pass)
@@ -1682,12 +1684,12 @@ function sfxUpd(dt){if(!run||P.bus)return;const near=[];for(const b of bots){if(
 for(const [d,b] of near.slice(0,4)){const v=Math.hypot(b.mvx||0,b.mvz||0);if(v<1.5)continue;let t=(SFX.st.get(b)||0)-dt;if(t<=0){t=v>8?.3:.42;if(!(b.team))snd('step',Math.max(.15,1-d/28)*(v>8?1:.7),{x:b.x,y:b.y,z:b.z});if(!b.team)vsMark(b.x,b.z,'step',.5)}SFX.st.set(b,t)}
 // Your own footsteps (snow crunch at Christmas), a thump when you land from a jump or fall, and swim strokes.
 {const sp=SFX.px===undefined?0:Math.hypot(P.x-SFX.px,P.z-SFX.pz)/Math.max(dt,1e-3);SFX.px=P.x;SFX.pz=P.z;const sw=!P.drop&&swimAt(P.x,P.z,P.y);SFX.ps=(SFX.ps||0)-dt;
-if(P.hp>0&&!P.veh&&!P.drop&&sp>2&&sp<20&&(P.on||sw)){if(SFX.ps<=0){SFX.ps=sw?.75:sp>9?.29:.38;snd(sw?'swm':'step',sw?.5:P.cr?.16:.3)}}else SFX.ps=Math.min(SFX.ps,.06);
+if(P.hp>0&&!P.veh&&!P.drop&&sp>2&&sp<20&&(P.on||sw)){if(SFX.ps<=0){SFX.ps=sw?.75:sp>9?.29:.38;snd(sw?'swm':'step',sw?.45:P.cr?.14:.26)}}else SFX.ps=Math.min(SFX.ps,.06);
 if(P.on&&SFX.ai>.7&&!P.veh&&P.hp>0&&!sw)snd('land',Math.min(1,.35+SFX.ai*.2));SFX.ai=P.on||sw?0:(SFX.ai||0)+dt}
 SFX.ch-=dt;if(SFX.ch<=0){SFX.ch=.7;let c0=null,m=12;for(const c of cs)if(!c.o){const d=Math.hypot(c.x-P.x,c.z-P.z);if(d<m&&Math.abs(c.g.position.y-P.y)<8){m=d;c0=c}}if(c0){snd('chime',Math.max(.25,1-m/12),{x:c0.x,y:c0.g.position.y,z:c0.z});vsMark(c0.x,c0.z,'chest',.8)}}
 windUpd()}
-function windUpd(){if(!AC2||AC2.state!=='running'||!SET.snd){return}stmHum();const on=run&&P.drop&&!P.bus&&P.hp>0;if(!SFX.w){if(!on)return;try{if(!NBF){const r=AC2.sampleRate,b=AC2.createBuffer(1,r,r),d=b.getChannelData(0);for(let i=0;i<r;i++)d[i]=Math.random()*2-1;NBF=b}const s=AC2.createBufferSource(),f=AC2.createBiquadFilter(),g=AC2.createGain();s.buffer=NBF;s.loop=true;f.type='bandpass';f.Q.value=.7;g.gain.value=0;s.connect(f);f.connect(g);g.connect(sndOut());s.start();SFX.w={s,f,g}}catch(e){return}}
-const n=AC2.currentTime,sp=on?Math.min(1,Math.hypot(P.vy||0,P.gl?15:24)/45):0,tg=on?(P.gl?.05:.07+.16*sp):0;SFX.w.g.gain.setTargetAtTime(tg,n,.25);SFX.w.f.frequency.setTargetAtTime(on?(P.gl?500:700+900*sp):400,n,.3)}
+function windUpd(){if(!AC2||AC2.state!=='running'||!SET.snd){return}stmHum();const on=run&&P.drop&&!P.bus&&P.hp>0;if(!SFX.w){if(!on)return;try{if(!NBF){const r=AC2.sampleRate,b=AC2.createBuffer(1,r,r),d=b.getChannelData(0);for(let i=0;i<r;i++)d[i]=Math.random()*2-1;NBF=b}const s=AC2.createBufferSource(),f=AC2.createBiquadFilter(),g=AC2.createGain();s.buffer=NBF;s.loop=true;f.type='bandpass';f.Q.value=.45;g.gain.value=0;s.connect(f);f.connect(g);g.connect(sndOut());s.start();SFX.w={s,f,g}}catch(e){return}}
+const n=AC2.currentTime,sp=on?Math.min(1,Math.hypot(P.vy||0,P.gl?15:24)/45):0,tg=on?(P.gl?.022:.03+.07*sp):0;SFX.w.g.gain.setTargetAtTime(tg,n,.7);SFX.w.f.frequency.setTargetAtTime(on?(P.gl?420:520+520*sp):380,n,.9)}
 function vsUpd(dt){const box=$('vse');if(!box)return;const L=SFX.mk;for(let i=L.length-1;i>=0;i--){L[i].t-=dt;if(L[i].t<=0)L.splice(i,1)}while(box.children.length<L.length){const e=document.createElement('i');box.appendChild(e)}
 const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw),rx=Math.cos(P.yaw),rz=-Math.sin(P.yaw);for(let i=0;i<box.children.length;i++){const e=box.children[i],q=L[i];if(!q){e.style.display='none';continue}const dx=q.x-P.x,dz=q.z-P.z,a=Math.atan2(dx*rx+dz*rz,dx*fx+dz*fz);e.style.display='block';e.className='vs '+q.k;e.textContent=q.k=='step'?'\u{1F463}':q.k=='gun'?'\u2739':'\u25C6';e.style.transform='translate(-50%,-50%) translate('+(Math.sin(a)*130).toFixed(0)+'px,'+(-Math.cos(a)*130).toFixed(0)+'px)';e.style.opacity=Math.min(1,q.t*2.5).toFixed(2)}}
 function hurt(n){HF=Math.min(1,.3+n/45);snd('hurt');SHK=Math.max(SHK,.4+Math.min(.7,n/50))}
